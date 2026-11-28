@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>check vw</title>
+<style>html,body{margin:0;height:100%}iframe{border:0;display:block;width:100vw;height:100vh}</style>
+<iframe id="f"></iframe>
+<script>
+const Q=new URLSearchParams(location.search),SHA=Q.get("sha"),P=Q.get("p")||"titrelab",SEC=Q.get("s")||"Outcome",LB=Q.get("lb");
+const BASE="https://kellylovestocode.com/studio/",SRC=SHA?`https://raw.githack.com/needaliltreat-oss/kellylovestocode/${SHA}/studio/`:BASE;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const html=await (await fetch(SRC+"index.html",{cache:"no-store"})).text();
+ const f=document.getElementById("f");f.srcdoc=html.replace(/<head[^>]*>/i,m=>m+`<base href="${BASE}">`);await new Promise(r=>f.onload=r);await sleep(1500);
+ const d=f.contentDocument;d.querySelector(`a[data-open="${P}"]`).click();await sleep(2600);
+ const h=[...d.querySelectorAll("#pbody h3")].find(x=>x.textContent.trim()===SEC);if(h){const pg=d.getElementById("opened");pg.scrollTop+=h.getBoundingClientRect().top-90}
+ await sleep(900);if(LB){d.querySelectorAll("#pbody .shots button.shot")[+LB-1].click();await sleep(800)}
+ document.title="ready";})();
+</script>
