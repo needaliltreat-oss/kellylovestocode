@@ -16,13 +16,13 @@ const res={},out=document.getElementById("out"),sleep=ms=>new Promise(r=>setTime
   const d=f.contentDocument,win=f.contentWindow,r={};
   d.querySelector(`a[data-open="${pid}"]`).click();await sleep(2400);
   const pg=d.getElementById("opened");r.hOverflow=Math.max(pg.scrollWidth-pg.clientWidth,d.documentElement.scrollWidth-w);
-  const cells=[...d.querySelectorAll("#pbody .grid > *")];
-  const box=c=>c.getBoundingClientRect();
-  r.cells=cells.map(c=>{const b=box(c);const mates=cells.filter(o=>o!==c&&(()=>{const q=box(o);return q.top<b.bottom-1&&b.top<q.bottom-1})()).length;
-   const ps=[...c.querySelectorAll("p")].filter(p=>!p.closest(".om-wrap,figcaption,.tl-login,.cform")&&p.textContent.trim().length>40&&p.getBoundingClientRect().width>0);
-   const h=(c.querySelector("h3")||{}).textContent||"(no h3)";
-   return {h,cellW:Math.round(b.width),mates,ps:ps.map(p=>{const q=p.getBoundingClientRect();return {w:Math.round(q.width),clip:q.width<b.width-2,mw:getComputedStyle(p).maxWidth,t:p.textContent.trim().slice(0,30)}}).filter(x=>x.clip||Q.get("all"))}});
-  r.cells=r.cells.filter(c=>c.ps.length);
+  const grid=d.querySelector("#pbody .grid"),G=grid.getBoundingClientRect();
+  const all=[...grid.querySelectorAll("*")].filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0});
+  const cells=[...grid.children];
+  r.lone=cells.map(c=>{const b=c.getBoundingClientRect();const mates=cells.filter(o=>{if(o===c)return false;const q=o.getBoundingClientRect();return q.height>0&&q.top<b.bottom-1&&b.top<q.bottom-1}).length;return {h:((c.querySelector("h3")||{}).textContent||"-").trim(),w:Math.round(b.width),gridW:Math.round(G.width),mates}}).filter(x=>x.mates===0&&x.w<x.gridW-2);
+  const ps=[...grid.querySelectorAll("p")].filter(p=>!p.closest(".om-wrap,figcaption,.tl-login")&&p.textContent.trim().length>40&&p.getBoundingClientRect().width>0);
+  r.clipped=ps.map(p=>{const b=p.getBoundingClientRect();let edge=G.right;for(const e of all){if(e===p||e.contains(p)||p.contains(e))continue;const q=e.getBoundingClientRect();if(q.left>=b.right-1&&q.top<b.bottom-1&&b.top<q.bottom-1)edge=Math.min(edge,q.left)}
+   const cell=cells.find(c=>c.contains(p));return {h:((cell&&cell.querySelector("h3"))||{}).textContent,w:Math.round(b.width),free:Math.round(edge-b.right),mw:getComputedStyle(p).maxWidth,t:p.textContent.trim().slice(0,28)}}).filter(x=>x.free>48);
   r.shots=[...d.querySelectorAll("#pbody .shots img")].map(im=>{const b=im.getBoundingClientRect();return {src:im.getAttribute("src").split("/").pop(),disp:[Math.round(b.width),Math.round(b.height)],nat:[im.naturalWidth,im.naturalHeight],px:+(im.naturalWidth/b.width).toFixed(2),fit:getComputedStyle(im).objectFit}});
   r.dpr=win.devicePixelRatio;r.err=win.__err.slice(0,3);
   res[w+"/"+pid]=r;show();f.remove();
