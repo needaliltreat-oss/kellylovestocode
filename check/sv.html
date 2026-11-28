@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>check sv</title>
+<style>body{font:12px monospace;margin:8px}iframe{border:1px solid #999;display:block;margin:8px 0}pre{white-space:pre-wrap}</style>
+<pre id="out">running</pre><div id="fr"></div>
+<script>
+const Q=new URLSearchParams(location.search),SHA=Q.get("sha");
+const BASE=Q.get("base")||`https://raw.githack.com/needaliltreat-oss/kellylovestocode/${SHA}/studio/`;
+const W=(Q.get("w")||"1440,1024,820,390,320").split(",").map(Number),P=(Q.get("p")||"gigbag,titrelab,formulation-suite,phytofoundry,about").split(",");
+const res={},out=document.getElementById("out"),sleep=ms=>new Promise(r=>setTimeout(r,ms)),show=()=>out.textContent=JSON.stringify(res);
+(async()=>{
+ const html=await (await fetch(BASE+"index.html",{cache:"no-store"})).text();
+ const inj=`<base href="${BASE}"><script>window.__err=[];addEventListener("error",e=>__err.push(String(e.message||e.type)+" @"+((e.target&&e.target.src)||e.filename||"").split("/").pop()),true);<\/script>`;
+ const doc=html.replace(/<head[^>]*>/i,m=>m+inj);
+ for(const w of W)for(const pid of P){
+  const f=document.createElement("iframe");f.width=w;f.height=820;f.srcdoc=doc;document.getElementById("fr").append(f);
+  await new Promise(r=>f.onload=r);await sleep(1400);
+  const d=f.contentDocument,win=f.contentWindow,r={};
+  d.querySelector(`a[data-open="${pid}"]`).click();await sleep(2400);
+  const pg=d.getElementById("opened");r.hOverflow=Math.max(pg.scrollWidth-pg.clientWidth,d.documentElement.scrollWidth-w);
+  const cells=[...d.querySelectorAll("#pbody .grid > *")];
+  const box=c=>c.getBoundingClientRect();
+  r.cells=cells.map(c=>{const b=box(c);const mates=cells.filter(o=>o!==c&&(()=>{const q=box(o);return q.top<b.bottom-1&&b.top<q.bottom-1})()).length;
+   const ps=[...c.querySelectorAll("p")].filter(p=>!p.closest(".om-wrap,figcaption,.tl-login,.cform")&&p.textContent.trim().length>40&&p.getBoundingClientRect().width>0);
+   const h=(c.querySelector("h3")||{}).textContent||"(no h3)";
+   return {h,cellW:Math.round(b.width),mates,ps:ps.map(p=>{const q=p.getBoundingClientRect();return {w:Math.round(q.width),clip:q.width<b.width-2,mw:getComputedStyle(p).maxWidth,t:p.textContent.trim().slice(0,30)}}).filter(x=>x.clip||Q.get("all"))}});
+  r.cells=r.cells.filter(c=>c.ps.length);
+  r.shots=[...d.querySelectorAll("#pbody .shots img")].map(im=>{const b=im.getBoundingClientRect();return {src:im.getAttribute("src").split("/").pop(),disp:[Math.round(b.width),Math.round(b.height)],nat:[im.naturalWidth,im.naturalHeight],px:+(im.naturalWidth/b.width).toFixed(2),fit:getComputedStyle(im).objectFit}});
+  r.dpr=win.devicePixelRatio;r.err=win.__err.slice(0,3);
+  res[w+"/"+pid]=r;show();f.remove();
+ }
+ res.done=true;show();
+})().catch(e=>{res.fatal=String(e);show()});
+</script>
