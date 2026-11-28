@@ -2,7 +2,7 @@
 <style>html,body{margin:0;height:100%}iframe{border:0;display:block;width:100vw;height:100vh}</style>
 <iframe id="f"></iframe>
 <script>
-const Q=new URLSearchParams(location.search),SHA=Q.get("sha"),P=Q.get("p")||"titrelab",SEC=Q.get("s")||"Outcome",LB=Q.get("lb");
+const Q=new URLSearchParams(location.search),SHA=Q.get("sha"),P=Q.get("p")||"titrelab",SEC=Q.get("s")||"Outcome",LB=Q.get("lb"),W=Q.get("w");if(W){const f=document.getElementById("f");f.style.width=W+"px";f.style.outline="1px solid #999";}
 const BASE="https://kellylovestocode.com/studio/",SRC=SHA?`https://raw.githack.com/needaliltreat-oss/kellylovestocode/${SHA}/studio/`:BASE;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const html=await (await fetch(SRC+"index.html",{cache:"no-store"})).text();
