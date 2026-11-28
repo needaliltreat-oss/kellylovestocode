@@ -3,11 +3,11 @@
 <pre id="out">running</pre><div id="fr"></div>
 <script>
 const Q=new URLSearchParams(location.search),SHA=Q.get("sha");
-const BASE=Q.get("base")||`https://raw.githack.com/needaliltreat-oss/kellylovestocode/${SHA}/studio/`;
+const BASE=Q.get("base")||"https://kellylovestocode.com/studio/";const SRC=SHA?`https://raw.githack.com/needaliltreat-oss/kellylovestocode/${SHA}/studio/`:BASE;
 const W=(Q.get("w")||"1440,1024,820,390,320").split(",").map(Number),P=(Q.get("p")||"gigbag,titrelab,formulation-suite,phytofoundry,about").split(",");
 const res={},out=document.getElementById("out"),sleep=ms=>new Promise(r=>setTimeout(r,ms)),show=()=>out.textContent=JSON.stringify(res);
 (async()=>{
- const html=await (await fetch(BASE+"index.html",{cache:"no-store"})).text();
+ const html=await (await fetch(SRC+"index.html",{cache:"no-store"})).text();
  const inj=`<base href="${BASE}"><script>window.__err=[];addEventListener("error",e=>__err.push(String(e.message||e.type)+" @"+((e.target&&e.target.src)||e.filename||"").split("/").pop()),true);<\/script>`;
  const doc=html.replace(/<head[^>]*>/i,m=>m+inj);
  for(const w of W)for(const pid of P){
@@ -24,6 +24,17 @@ const res={},out=document.getElementById("out"),sleep=ms=>new Promise(r=>setTime
   r.clipped=ps.map(p=>{const b=p.getBoundingClientRect();let edge=G.right;for(const e of all){if(e===p||e.contains(p)||p.contains(e))continue;const q=e.getBoundingClientRect();if(q.left>=b.right-1&&q.top<b.bottom-1&&b.top<q.bottom-1)edge=Math.min(edge,q.left)}
    const cell=cells.find(c=>c.contains(p));return {h:((cell&&cell.querySelector("h3"))||{}).textContent,w:Math.round(b.width),free:Math.round(edge-b.right),mw:getComputedStyle(p).maxWidth,t:p.textContent.trim().slice(0,28)}}).filter(x=>x.free>48);
   r.shots=[...d.querySelectorAll("#pbody .shots img")].map(im=>{const b=im.getBoundingClientRect();return {src:im.getAttribute("src").split("/").pop(),disp:[Math.round(b.width),Math.round(b.height)],nat:[im.naturalWidth,im.naturalHeight],px:+(im.naturalWidth/b.width).toFixed(2),fit:getComputedStyle(im).objectFit}});
+  const cv=d.createElement("canvas").getContext("2d");
+  r.full=[...grid.querySelectorAll(".full p")].map(p=>{const cs=getComputedStyle(p);cv.font=cs.font;const t=p.textContent.trim();const cw=cv.measureText(t).width/t.length;const b=p.getBoundingClientRect();return {t:t.slice(0,20),w:Math.round(b.width),cpl:Math.round(b.width/cw),lines:Math.round(b.height/parseFloat(cs.lineHeight))}});
+  const btn=d.querySelector("#pbody .shots button.shot");
+  if(btn){const lb=d.getElementById("lbx"),L={};btn.click();await sleep(700);const im=d.getElementById("lbx-img"),ib=im.getBoundingClientRect(),cb=d.getElementById("lbx-x").getBoundingClientRect();
+   L.open=lb.open;L.nat=[im.naturalWidth,im.naturalHeight];L.disp=[Math.round(ib.width),Math.round(ib.height)];L.inView=ib.left>=0&&ib.right<=w+1&&ib.top>=0&&ib.bottom<=820+1;L.close44=[Math.round(cb.width),Math.round(cb.height)];
+   L.alt=im.alt.slice(0,30);L.cap=d.getElementById("lbx-cap").textContent;L.focus=d.activeElement&&d.activeElement.id;L.lock=d.getElementById("opened").style.overflow;
+   d.dispatchEvent(new win.KeyboardEvent("keydown",{key:"Escape",bubbles:true}));await sleep(300);
+   L.escClosed=!lb.open;L.panelStillOpen=d.getElementById("opened").classList.contains("on");L.focusBack=d.activeElement===btn;L.unlock=d.getElementById("opened").style.overflow===""&&!im.getAttribute("src");
+   btn.click();await sleep(400);lb.dispatchEvent(new win.MouseEvent("click",{bubbles:true}));await sleep(300);L.backdropClosed=!lb.open;
+   btn.click();await sleep(400);d.getElementById("lbx-x").click();await sleep(300);L.btnClosed=!lb.open;L.count=d.querySelectorAll("#pbody .shots button.shot").length;
+   r.lbx=L}
   r.dpr=win.devicePixelRatio;r.err=win.__err.slice(0,3);
   res[w+"/"+pid]=r;show();f.remove();
  }
