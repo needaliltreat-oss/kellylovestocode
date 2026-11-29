@@ -27,7 +27,8 @@ const CSS={
  const d=f.contentDocument;d.querySelector(`a[data-open="${P}"]`).click();await sleep(2600);
  const figs=[...d.querySelectorAll("#pbody .shots figure")];
  if(V!=="c"&&figs[X-1]){figs[X-1].classList.add("xp");await sleep(500);
-  const sh=figs[X-1].querySelector(".shot");if(sh.scrollWidth>sh.clientWidth)sh.scrollLeft=(sh.scrollWidth-sh.clientWidth)*PAN}
- const h=[...d.querySelectorAll("#pbody h3")].find(x=>/Screens|Plates/.test(x.textContent));if(h){const pg=d.getElementById("opened");pg.scrollTop+=h.getBoundingClientRect().top-24}
+  const sh=figs[X-1].querySelector(".shot");if(sh.scrollWidth>sh.clientWidth)sh.scrollLeft=Q.has("sl")?+Q.get("sl"):(sh.scrollWidth-sh.clientWidth)*PAN}
+ const pg=d.getElementById("opened"),tgt=(V!=="c"&&figs[X-1]&&Q.has("top"))?figs[X-1]:[...d.querySelectorAll("#pbody h3")].find(x=>/Screens|Plates/.test(x.textContent));if(tgt){pg.scrollTop+=tgt.getBoundingClientRect().top-80}
+ document.body.dataset.sw=(figs[X-1]?.querySelector(".shot")?.scrollWidth||0)+"/"+(figs[X-1]?.querySelector(".shot")?.scrollLeft||0);
  await sleep(900);document.title="ready";})();
 </script>
