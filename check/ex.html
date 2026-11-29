@@ -16,7 +16,7 @@ const CSS={
     #opened .shots figure.xp .shot{aspect-ratio:auto!important}
     #opened .shots figure.xp img{width:100%!important;height:auto!important;object-fit:contain!important}
     #opened .shots figure.xp{min-width:0!important;max-width:100%!important}
-    @media (max-width:640px){#opened .shots figure.xp .shot{display:block!important;overflow-x:auto!important;overflow-y:hidden!important;text-align:left!important;-webkit-overflow-scrolling:touch}
+    @media (max-width:640px){#opened .shots figure.xp .scr{display:block;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
      #opened .shots figure.xp img{width:800px!important;max-width:none!important;margin:0!important}}`,
  c:`#opened .shots{grid-template-columns:minmax(0,1fr)!important}
     #opened .shots .shot{aspect-ratio:auto!important}#opened .shots img{height:auto!important;object-fit:contain!important}`
@@ -25,9 +25,11 @@ const CSS={
  const f=document.getElementById("f");f.srcdoc=html.replace(/<head[^>]*>/i,m=>m+`<base href="${BASE}"><style>${CSS[V]||""}</style>`);await new Promise(r=>f.onload=r);await sleep(1500);
  const d=f.contentDocument;d.querySelector(`a[data-open="${P}"]`).click();await sleep(2600);
  const figs=[...d.querySelectorAll("#pbody .shots figure")];
- if(V!=="c"&&figs[X-1]){figs[X-1].classList.add("xp");await sleep(500);
-  const sh=figs[X-1].querySelector(".shot");if(sh.scrollWidth>sh.clientWidth)sh.scrollLeft=Q.has("sl")?+Q.get("sl"):(sh.scrollWidth-sh.clientWidth)*PAN}
+ if(V!=="c"&&figs[X-1]){figs[X-1].classList.add("xp");
+  if(V==="b"){const b=figs[X-1].querySelector(".shot"),im=b.querySelector("img"),w=d.createElement("div");w.className="scr";im.loading="eager";im.replaceWith(w);w.appendChild(im)}
+  await sleep(800);
+  const sh=figs[X-1].querySelector(".scr")||figs[X-1].querySelector(".shot");if(sh.scrollWidth>sh.clientWidth)sh.scrollLeft=Q.has("sl")?+Q.get("sl"):(sh.scrollWidth-sh.clientWidth)*PAN}
  const pg=d.getElementById("opened"),tgt=(V!=="c"&&figs[X-1]&&Q.has("top"))?figs[X-1]:[...d.querySelectorAll("#pbody h3")].find(x=>/Screens|Plates/.test(x.textContent));if(tgt){pg.scrollTop+=tgt.getBoundingClientRect().top-80}
- const S=figs[X-1]?.querySelector(".shot");const I=S?.querySelector("img"),cs=I?getComputedStyle(I):null;const info=S?[S.tagName,S.scrollWidth,S.clientWidth,S.scrollLeft,Math.round(S.getBoundingClientRect().left),I.naturalWidth,Math.round(I.getBoundingClientRect().width),Math.round(I.getBoundingClientRect().left),cs.objectFit,cs.width,cs.height,getComputedStyle(S).display,getComputedStyle(S).overflowX].join(","):"";
+ const S=figs[X-1]?.querySelector(".scr")||figs[X-1]?.querySelector(".shot");const I=S?.querySelector("img"),cs=I?getComputedStyle(I):null;const info=S?[S.tagName,S.scrollWidth,S.clientWidth,S.scrollLeft,Math.round(S.getBoundingClientRect().left),I.naturalWidth,Math.round(I.getBoundingClientRect().width),Math.round(I.getBoundingClientRect().left),cs.objectFit,cs.width,cs.height,getComputedStyle(S).display,getComputedStyle(S).overflowX].join(","):"";
  await sleep(900);document.title="ready "+info;})();
 </script>
