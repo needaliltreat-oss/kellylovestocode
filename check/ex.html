@@ -8,18 +8,19 @@ if(W){const f=document.getElementById("f");f.style.width=W+"px";f.style.outline=
 const BASE="https://kellylovestocode.com/studio/",SRC=SHA?`https://raw.githack.com/needaliltreat-oss/kellylovestocode/${SHA}/studio/`:BASE;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const CSS={
- a:`.study .shots figure.xp{grid-column:1/-1}
-    .study .shots figure.xp .shot{aspect-ratio:auto}
-    .study .shots figure.xp img{width:100%;height:auto}
-    @media (max-width:640px){.study .shots figure.xp{width:100vw;margin-left:calc(50% - 50vw)}.study .shots figure.xp .shot{border-left:0;border-right:0}}`,
- b:`.study .shots figure.xp{grid-column:1/-1}
-    .study .shots figure.xp .shot{aspect-ratio:auto}
-    .study .shots figure.xp img{width:100%;height:auto}
-    @media (max-width:640px){.study .shots figure.xp{width:100vw;margin-left:calc(50% - 50vw)}
-     .study .shots figure.xp .shot{display:block;overflow-x:auto;border-left:0;border-right:0;-webkit-overflow-scrolling:touch}
-     .study .shots figure.xp img{width:1200px;max-width:none;height:auto}}`,
- c:`.study .shots{grid-template-columns:minmax(0,1fr)!important}
-    .study .shots .shot{aspect-ratio:auto}.study .shots img{width:100%;height:auto}`
+ a:`#opened .shots figure.xp{grid-column:1/-1!important}
+    #opened .shots figure.xp .shot{aspect-ratio:auto!important}
+    #opened .shots figure.xp img{width:100%!important;height:auto!important;object-fit:contain!important}
+    @media (max-width:640px){#opened .shots figure.xp{width:100vw!important;margin-left:calc(50% - 50vw)!important}#opened .shots figure.xp .shot{border-left:0!important;border-right:0!important}#opened .shots figure.xp figcaption{padding-left:16px}}`,
+ b:`#opened .shots figure.xp{grid-column:1/-1!important}
+    #opened .shots figure.xp .shot{aspect-ratio:auto!important}
+    #opened .shots figure.xp img{width:100%!important;height:auto!important;object-fit:contain!important}
+    @media (max-width:640px){#opened .shots figure.xp{width:100vw!important;margin-left:calc(50% - 50vw)!important}
+     #opened .shots figure.xp .shot{overflow-x:auto!important;overflow-y:hidden!important;border-left:0!important;border-right:0!important;-webkit-overflow-scrolling:touch}
+     #opened .shots figure.xp img{width:1200px!important;max-width:none!important}
+     #opened .shots figure.xp figcaption{padding-left:16px}}`,
+ c:`#opened .shots{grid-template-columns:minmax(0,1fr)!important}
+    #opened .shots .shot{aspect-ratio:auto!important}#opened .shots img{height:auto!important;object-fit:contain!important}`
 };
 (async()=>{const html=(await (await fetch(SRC+"index.html",{cache:"no-store"})).text()).replace(/(["(])\/assets\//g,(m,q)=>SHA?q+`https://raw.githack.com/needaliltreat-oss/kellylovestocode/${SHA}/assets/`:m);
  const f=document.getElementById("f");f.srcdoc=html.replace(/<head[^>]*>/i,m=>m+`<base href="${BASE}"><style>${CSS[V]||""}</style>`);await new Promise(r=>f.onload=r);await sleep(1500);
