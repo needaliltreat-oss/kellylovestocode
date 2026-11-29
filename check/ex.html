@@ -11,14 +11,13 @@ const CSS={
  a:`#opened .shots figure.xp{grid-column:1/-1!important}
     #opened .shots figure.xp .shot{aspect-ratio:auto!important}
     #opened .shots figure.xp img{width:100%!important;height:auto!important;object-fit:contain!important}
-    @media (max-width:640px){#opened .shots figure.xp{width:100vw!important;margin-left:calc(50% - 50vw)!important}#opened .shots figure.xp .shot{border-left:0!important;border-right:0!important}#opened .shots figure.xp figcaption{padding-left:16px}}`,
+    #opened .shots figure.xp{min-width:0!important;max-width:100%!important}`,
  b:`#opened .shots figure.xp{grid-column:1/-1!important}
     #opened .shots figure.xp .shot{aspect-ratio:auto!important}
     #opened .shots figure.xp img{width:100%!important;height:auto!important;object-fit:contain!important}
-    @media (max-width:640px){#opened .shots figure.xp{width:100vw!important;margin-left:calc(50% - 50vw)!important}
-     #opened .shots figure.xp .shot{overflow-x:auto!important;overflow-y:hidden!important;border-left:0!important;border-right:0!important;-webkit-overflow-scrolling:touch}
-     #opened .shots figure.xp img{width:800px!important;max-width:none!important}
-     #opened .shots figure.xp figcaption{padding-left:16px}}`,
+    #opened .shots figure.xp{min-width:0!important;max-width:100%!important}
+    @media (max-width:640px){#opened .shots figure.xp .shot{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch}
+     #opened .shots figure.xp img{width:800px!important;max-width:none!important}}`,
  c:`#opened .shots{grid-template-columns:minmax(0,1fr)!important}
     #opened .shots .shot{aspect-ratio:auto!important}#opened .shots img{height:auto!important;object-fit:contain!important}`
 };
@@ -29,6 +28,6 @@ const CSS={
  if(V!=="c"&&figs[X-1]){figs[X-1].classList.add("xp");await sleep(500);
   const sh=figs[X-1].querySelector(".shot");if(sh.scrollWidth>sh.clientWidth)sh.scrollLeft=Q.has("sl")?+Q.get("sl"):(sh.scrollWidth-sh.clientWidth)*PAN}
  const pg=d.getElementById("opened"),tgt=(V!=="c"&&figs[X-1]&&Q.has("top"))?figs[X-1]:[...d.querySelectorAll("#pbody h3")].find(x=>/Screens|Plates/.test(x.textContent));if(tgt){pg.scrollTop+=tgt.getBoundingClientRect().top-80}
- document.body.dataset.sw=(figs[X-1]?.querySelector(".shot")?.scrollWidth||0)+"/"+(figs[X-1]?.querySelector(".shot")?.scrollLeft||0);
- await sleep(900);document.title="ready";})();
+ const S=figs[X-1]?.querySelector(".shot");const info=S?[S.scrollWidth,S.clientWidth,S.scrollLeft,Math.round(S.getBoundingClientRect().left)].join(","):"";
+ await sleep(900);document.title="ready "+info;})();
 </script>
