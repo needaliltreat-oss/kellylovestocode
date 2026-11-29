@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>check ex</title>
+<style>html,body{margin:0;height:100%}iframe{border:0;display:block;width:100vw;height:100vh}</style>
+<iframe id="f"></iframe>
+<script>
+/* Mockups for q74: ways a screenshot could expand in place on the page. v=a|b|c, x=which screenshot to expand (1-based), w=frame width */
+const Q=new URLSearchParams(location.search),SHA=Q.get("sha"),P=Q.get("p")||"titrelab",V=Q.get("v")||"a",X=+(Q.get("x")||1),W=Q.get("w"),PAN=+(Q.get("pan")||0.35);
+if(W){const f=document.getElementById("f");f.style.width=W+"px";f.style.outline="1px solid #999"}
+const BASE="https://kellylovestocode.com/studio/",SRC=SHA?`https://raw.githack.com/needaliltreat-oss/kellylovestocode/${SHA}/studio/`:BASE;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const CSS={
+ a:`.study .shots figure.xp{grid-column:1/-1}
+    .study .shots figure.xp .shot{aspect-ratio:auto}
+    .study .shots figure.xp img{width:100%;height:auto}
+    @media (max-width:640px){.study .shots figure.xp{width:100vw;margin-left:calc(50% - 50vw)}.study .shots figure.xp .shot{border-left:0;border-right:0}}`,
+ b:`.study .shots figure.xp{grid-column:1/-1}
+    .study .shots figure.xp .shot{aspect-ratio:auto}
+    .study .shots figure.xp img{width:100%;height:auto}
+    @media (max-width:640px){.study .shots figure.xp{width:100vw;margin-left:calc(50% - 50vw)}
+     .study .shots figure.xp .shot{display:block;overflow-x:auto;border-left:0;border-right:0;-webkit-overflow-scrolling:touch}
+     .study .shots figure.xp img{width:1200px;max-width:none;height:auto}}`,
+ c:`.study .shots{grid-template-columns:minmax(0,1fr)!important}
+    .study .shots .shot{aspect-ratio:auto}.study .shots img{width:100%;height:auto}`
+};
+(async()=>{const html=await (await fetch(SRC+"index.html",{cache:"no-store"})).text();
+ const f=document.getElementById("f");f.srcdoc=html.replace(/<head[^>]*>/i,m=>m+`<base href="${BASE}"><style>${CSS[V]||""}</style>`);await new Promise(r=>f.onload=r);await sleep(1500);
+ const d=f.contentDocument;d.querySelector(`a[data-open="${P}"]`).click();await sleep(2600);
+ const figs=[...d.querySelectorAll("#pbody .shots figure")];
+ if(V!=="c"&&figs[X-1]){figs[X-1].classList.add("xp");await sleep(500);
+  const sh=figs[X-1].querySelector(".shot");if(sh.scrollWidth>sh.clientWidth)sh.scrollLeft=(sh.scrollWidth-sh.clientWidth)*PAN}
+ const h=[...d.querySelectorAll("#pbody h3")].find(x=>/Screens|Plates/.test(x.textContent));if(h){const pg=d.getElementById("opened");pg.scrollTop+=h.getBoundingClientRect().top-24}
+ await sleep(900);document.title="ready";})();
+</script>
