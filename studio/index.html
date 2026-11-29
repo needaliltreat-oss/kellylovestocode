@@ -224,6 +224,18 @@ body.locked{overflow:hidden}
 .lbx[open] .lbx-in{animation:lbx-in .18s ease-out}
 @keyframes lbx-in{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.lbx[open] .lbx-in{animation:none}}
+.lbx-z{display:none;position:fixed;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));min-width:44px;min-height:44px;align-items:center;justify-content:center;gap:8px;padding:0 14px;font:700 .875rem/1 var(--head);color:#f4efe6;background:transparent;border:2px solid #f4efe6;border-radius:0;cursor:pointer;z-index:1}
+.lbx-z:hover{background:#f4efe6;color:#141210}
+.lbx-z:focus-visible{outline:3px solid #f4efe6;outline-offset:3px}
+.lbx-x{z-index:1}
+@media (max-width:599px){
+ .lbx-z{display:inline-flex}
+ .lbx img{cursor:zoom-in}
+ .lbx.zoom .lbx-in{display:block;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(68px,env(safe-area-inset-top)) 0 max(24px,env(safe-area-inset-bottom))}
+ .lbx.zoom figure{display:block;max-width:none;width:max-content}
+ .lbx.zoom img{max-width:none;max-height:none;width:auto;cursor:zoom-out}
+ .lbx.zoom figcaption{display:none}
+}
 /* the expanded About matches the home About's line spacing (Kelly, 19 Nov); the skills map's small captions keep theirs */
 #opened[data-p="about"] .study p:not(.meta,.om-wrap *){line-height:1.85}
 /* expanded About: the home poster's word-by-word reveal (Kelly, 26 Nov checklist: "Both"). Script adds .rv and sets --p per word; reduced motion or no script: plain text. */
@@ -1818,16 +1830,23 @@ setTimeout(go,1500);
 })();
 </script>
 <script>(()=>{const R=matchMedia("(prefers-reduced-motion: reduce)");const K={d:{AC:118.845,AHc:107.571,AH:145.864,ACh:161.152,S:0.86},t:{AC:106.863,AHc:95.588,AH:129.616,ACh:144.904,S:0.72},m:{AC:87.255,AHc:75.980,AH:103.028,ACh:118.316,S:0.64}},BY=33.000,W=2540,H=1000,DQ=matchMedia("(min-width:1200px)"),TQ=matchMedia("(min-width:900px)");let q=0;function sc(el){let p=el.parentElement;while(p&&p!==document.body){const s=getComputedStyle(p).overflowY;if((s=="auto"||s=="scroll")&&p.scrollHeight>p.clientHeight)return p;p=p.parentElement}return null}function run(){q=0;document.querySelectorAll(".gh").forEach(g=>{const top=g.querySelector(".gh-top"),arr=g.querySelector(".gh-arr"),code=g.querySelector(".gh-code"),hum=g.querySelector(".gh-hum");top.style.transform=arr.style.transform=code.style.transform=hum.style.transform="";code.style.zIndex=hum.style.zIndex=arr.style.zIndex="";if(R.matches)return;const s=sc(g),st=s?s.scrollTop:scrollY,vh=s?s.clientHeight:innerHeight,r=g.getBoundingClientRect(),st0=s?s.getBoundingClientRect().top:0;const off=r.top-st0+st;const deg=Math.max(0,st-Math.max(0,off-vh*.75))/(vh*.9)*360,t=deg*Math.PI/180,m=g.dataset.s;if(m=="arrows"){arr.style.transform=`rotate(${deg}deg)`}else if(m=="whole"){const c=Math.abs(Math.cos(t)),n=Math.abs(Math.sin(t)),k=Math.min(W/(W*c+H*n),H/(W*n+H*c));top.style.transform=`rotate(${deg}deg) scale(${k})`}else{const {AC,AHc,AH,ACh,S}=K[DQ.matches?"d":TQ.matches?"t":"m"];arr.style.transform=`rotate(${deg}deg) scale(${S})`;const sn=Math.sin(t),cs=Math.cos(t),kc=1-.42*Math.max(0,sn)-.3*Math.max(0,-cs),kh=1-.42*Math.max(0,-sn);code.style.transform=`translate(${AC-(cs>=0?AC:AHc)*cs}%,${-BY*sn}%) scale(${kc})`;hum.style.transform=`translate(${(cs>=0?AH:ACh)*cs-AH}%,${BY*sn}%) scale(${kh})`;code.style.zIndex=sn>0?0:2;hum.style.zIndex=sn>0?2:0;arr.style.zIndex=1}})}const ask=()=>{if(!q)q=requestAnimationFrame(run)};addEventListener("scroll",ask,{capture:true,passive:true});addEventListener("resize",ask);R.addEventListener?.("change",ask);window.ghRun=ask;})()</script>
-<dialog class="lbx" id="lbx" aria-label="Full-size screenshot"><div class="lbx-in"><button type="button" class="lbx-x" id="lbx-x"><span aria-hidden="true">✕</span> Close</button><figure><img id="lbx-img" alt=""><figcaption id="lbx-cap"></figcaption></figure></div></dialog>
+<dialog class="lbx" id="lbx" aria-label="Full-size screenshot"><div class="lbx-in"><button type="button" class="lbx-z" id="lbx-z"><span aria-hidden="true" id="lbx-zi">+</span> <span id="lbx-zt">Zoom in</span></button><button type="button" class="lbx-x" id="lbx-x"><span aria-hidden="true">✕</span> Close</button><figure><img id="lbx-img" alt=""><figcaption id="lbx-cap"></figcaption></figure></div></dialog>
 <script>/* screenshots: a click, Enter or Space on one opens it full size; Esc, Close or a tap outside the image closes it and focus goes back */
 (()=>{const d=document.getElementById("lbx");if(!d||!d.showModal)return;const im=document.getElementById("lbx-img"),cap=document.getElementById("lbx-cap"),sc=document.getElementById("opened");let from=null;
  const close=()=>{if(!d.open)return;d.close()};
- d.addEventListener("close",()=>{im.removeAttribute("src");if(sc)sc.style.overflow="";if(from&&from.isConnected)from.focus();from=null});
+ /* phones only: zoom the full view to the file's own size, centered on the tap, and pan by scrolling */
+ const zb=document.getElementById("lbx-z"),zi=document.getElementById("lbx-zi"),zt=document.getElementById("lbx-zt"),box=d.querySelector(".lbx-in"),phone=matchMedia("(max-width:599px)");
+ const zoom=(on,fx=.5,fy=.5)=>{d.classList.toggle("zoom",on);zt.textContent=on?"Zoom out":"Zoom in";zi.textContent=on?"\u2212":"+";
+  if(on){box.scrollLeft=Math.max(0,fx*im.offsetWidth-box.clientWidth/2);box.scrollTop=Math.max(0,fy*im.offsetHeight+im.offsetTop-box.clientHeight/2)}else box.scrollTop=box.scrollLeft=0};
+ zb.addEventListener("click",()=>zoom(!d.classList.contains("zoom")));
+ im.addEventListener("click",e=>{if(!phone.matches)return;const r=im.getBoundingClientRect();zoom(!d.classList.contains("zoom"),(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)});
+ phone.addEventListener("change",()=>{if(!phone.matches)zoom(false)});
+ d.addEventListener("close",()=>{zoom(false);im.removeAttribute("src");if(sc)sc.style.overflow="";if(from&&from.isConnected)from.focus();from=null});
  document.addEventListener("click",e=>{const b=e.target.closest(".shots button.shot");if(!b)return;const i=b.querySelector("img");if(!i)return;
   from=b;im.src=i.currentSrc||i.src;im.alt=i.alt;
   const fc=b.closest("figure")?.querySelector("figcaption");cap.textContent=fc?fc.textContent:"";if(sc)sc.style.overflow="hidden";d.showModal();document.getElementById("lbx-x").focus()});
  document.getElementById("lbx-x").addEventListener("click",close);
- d.addEventListener("click",e=>{if(e.target!==im)close()});
+ d.addEventListener("click",e=>{if(e.target===im||e.target.closest(".lbx-z")||d.classList.contains("zoom"))return;close()});
  /* Esc closes only the picture, not the project page under it */
  addEventListener("keydown",e=>{if(d.open&&e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();close()}},true);
 })()</script>
