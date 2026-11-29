@@ -28,6 +28,6 @@ const CSS={
  if(V!=="c"&&figs[X-1]){figs[X-1].classList.add("xp");await sleep(500);
   const sh=figs[X-1].querySelector(".shot");if(sh.scrollWidth>sh.clientWidth)sh.scrollLeft=Q.has("sl")?+Q.get("sl"):(sh.scrollWidth-sh.clientWidth)*PAN}
  const pg=d.getElementById("opened"),tgt=(V!=="c"&&figs[X-1]&&Q.has("top"))?figs[X-1]:[...d.querySelectorAll("#pbody h3")].find(x=>/Screens|Plates/.test(x.textContent));if(tgt){pg.scrollTop+=tgt.getBoundingClientRect().top-80}
- const S=figs[X-1]?.querySelector(".shot");const info=S?[S.scrollWidth,S.clientWidth,S.scrollLeft,Math.round(S.getBoundingClientRect().left)].join(","):"";
+ const S=figs[X-1]?.querySelector(".shot");const I=S?.querySelector("img"),cs=I?getComputedStyle(I):null;const info=S?[S.tagName,S.scrollWidth,S.clientWidth,S.scrollLeft,Math.round(S.getBoundingClientRect().left),I.naturalWidth,Math.round(I.getBoundingClientRect().width),Math.round(I.getBoundingClientRect().left),cs.objectFit,cs.width,cs.height,getComputedStyle(S).display,getComputedStyle(S).overflowX].join(","):"";
  await sleep(900);document.title="ready "+info;})();
 </script>
