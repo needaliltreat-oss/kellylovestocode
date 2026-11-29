@@ -297,12 +297,12 @@ body.locked{overflow:hidden}
 /* PhytoFoundry page (20 Nov): the name set as text in the logo box (Kelly), and its four plate screens 1, 2 or 4 across */
 #opened[data-p="phytofoundry"] .gb-ask .btn{text-decoration:none}
 #opened[data-p="phytofoundry"] .pf-logo{display:flex;flex-direction:column;justify-content:center;align-items:center;border:2px solid var(--p-base);color:var(--p-sh);font:800 clamp(.68rem,1.15vw,1rem)/1.05 var(--head);letter-spacing:-.01em;text-align:center}
-/* GigBag and PhytoFoundry Overview (Kelly, 29 Nov, q72 "make the logos bigger"): from 641px up the logo takes the space beside the paragraph */
+/* GigBag and PhytoFoundry Overview (Kelly, 29 Nov, q72 "make the logos bigger", then q75 "about 15% smaller"): from 641px up the logo sits in the space beside the paragraph at 85% of that space, flush with the right edge */
 @media (min-width:641px){
  #opened:is([data-p="gigbag"],[data-p="phytofoundry"]) .gb-ov.mk-r{grid-template-columns:auto minmax(clamp(64px,9vw,104px),1fr)}
- #opened:is([data-p="gigbag"],[data-p="phytofoundry"]) .gb-ov.mk-r .gb-marks{container-type:inline-size;align-self:start}
- #opened:is([data-p="gigbag"],[data-p="phytofoundry"]) .gb-ov.mk-r .gb-logo{width:100%}
- #opened[data-p="phytofoundry"] .gb-ov.mk-r .pf-logo{font-size:clamp(.68rem,15cqw,3.25rem);border-width:clamp(2px,1.2cqw,4px)}
+ #opened:is([data-p="gigbag"],[data-p="phytofoundry"]) .gb-ov.mk-r .gb-marks{container-type:inline-size;align-self:start;align-items:flex-end}
+ #opened:is([data-p="gigbag"],[data-p="phytofoundry"]) .gb-ov.mk-r .gb-logo{width:85%}
+ #opened[data-p="phytofoundry"] .gb-ov.mk-r .pf-logo{font-size:clamp(.68rem,12.75cqw,2.76rem);border-width:clamp(2px,1.02cqw,3.4px)}
 }
 #opened[data-p="phytofoundry"] .shots{grid-template-columns:minmax(0,1fr)}
 @media (min-width:560px){#opened[data-p="phytofoundry"] .shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
