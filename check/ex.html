@@ -21,7 +21,7 @@ const CSS={
  c:`.study .shots{grid-template-columns:minmax(0,1fr)!important}
     .study .shots .shot{aspect-ratio:auto}.study .shots img{width:100%;height:auto}`
 };
-(async()=>{const html=await (await fetch(SRC+"index.html",{cache:"no-store"})).text();
+(async()=>{const html=(await (await fetch(SRC+"index.html",{cache:"no-store"})).text()).replace(/(["(])\/assets\//g,(m,q)=>SHA?q+`https://raw.githack.com/needaliltreat-oss/kellylovestocode/${SHA}/assets/`:m);
  const f=document.getElementById("f");f.srcdoc=html.replace(/<head[^>]*>/i,m=>m+`<base href="${BASE}"><style>${CSS[V]||""}</style>`);await new Promise(r=>f.onload=r);await sleep(1500);
  const d=f.contentDocument;d.querySelector(`a[data-open="${P}"]`).click();await sleep(2600);
  const figs=[...d.querySelectorAll("#pbody .shots figure")];

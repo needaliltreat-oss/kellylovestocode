@@ -5,7 +5,7 @@
 const Q=new URLSearchParams(location.search),SHA=Q.get("sha"),P=Q.get("p")||"titrelab",SEC=Q.get("s")||"Outcome",LB=Q.get("lb"),W=Q.get("w");if(W){const f=document.getElementById("f");f.style.width=W+"px";f.style.outline="1px solid #999";}
 const BASE="https://kellylovestocode.com/studio/",SRC=SHA?`https://raw.githack.com/needaliltreat-oss/kellylovestocode/${SHA}/studio/`:BASE;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-(async()=>{const html=await (await fetch(SRC+"index.html",{cache:"no-store"})).text();
+(async()=>{const html=(await (await fetch(SRC+"index.html",{cache:"no-store"})).text()).replace(/(["(])\/assets\//g,(m,q)=>SHA?q+`https://raw.githack.com/needaliltreat-oss/kellylovestocode/${SHA}/assets/`:m);
  const f=document.getElementById("f");f.srcdoc=html.replace(/<head[^>]*>/i,m=>m+`<base href="${BASE}">`);await new Promise(r=>f.onload=r);await sleep(1500);
  const d=f.contentDocument;d.querySelector(`a[data-open="${P}"]`).click();await sleep(2600);
  const h=[...d.querySelectorAll("#pbody h3")].find(x=>x.textContent.trim()===SEC);if(h){const pg=d.getElementById("opened");pg.scrollTop+=h.getBoundingClientRect().top-90}
