@@ -7,7 +7,6 @@
 <meta name="description" content="Kelly Burgess, fractional CTO. Selected work and contact.">
 <meta name="theme-color" content="#ffffff">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -293,7 +292,6 @@ body.locked{overflow:hidden}
 .study .gb-ask .btn{--c-fill:var(--p-base);background-color:var(--c-fill);border-color:var(--c-fill);color:#fff;margin-top:4px}
 .study .gb-ask .btn:hover{background-color:var(--c-fill);color:#fff}
 /* TitreLab page (20 Nov): Kelly's square T icon (her file, 27 Nov) in the logo spot, kept to its own proportions, and the demo login shown once See the demo is pressed */
-#opened[data-p="titrelab"] .tl-logo{object-fit:contain;width:clamp(48px,6.5vw,76px)}
 /* TitréLab (Kelly, 27 Nov): wordmark bigger, icon smaller */
 #opened[data-p="titrelab"] .gb-word{width:clamp(160px,20vw,280px)}
 #opened[data-p="titrelab"] .gb-ask .btn{text-decoration:none}
@@ -320,13 +318,10 @@ body.locked{overflow:hidden}
 /* PhytoFoundry page (20 Nov): the name set as text in the logo box (Kelly), and its four plate screens 1, 2 or 4 across */
 #opened[data-p="phytofoundry"] .gb-ask .btn{text-decoration:none}
 #opened[data-p="phytofoundry"] .pf-logo{display:flex;flex-direction:column;justify-content:center;align-items:center;border:2px solid var(--p-base);color:var(--p-sh);font:800 clamp(.68rem,1.15vw,1rem)/1.05 var(--head);letter-spacing:-.01em;text-align:center}
-/* GigBag and PhytoFoundry Overview (Kelly, 29 Nov, q72 "make the logos bigger", then q75 "about 15% smaller"): from 641px up the logo sits in the space beside the paragraph at 85% of that space, flush with the right edge */
-@media (min-width:641px){
- #opened:is([data-p="gigbag"],[data-p="phytofoundry"],[data-p="formulation-suite"]) .gb-ov.mk-r{grid-template-columns:auto minmax(clamp(64px,9vw,104px),1fr)}
- #opened:is([data-p="gigbag"],[data-p="phytofoundry"],[data-p="formulation-suite"]) .gb-ov.mk-r .gb-marks{container-type:inline-size;align-self:start;align-items:flex-end}
- #opened:is([data-p="gigbag"],[data-p="phytofoundry"],[data-p="formulation-suite"]) .gb-ov.mk-r .gb-logo{width:85%}
- #opened[data-p="phytofoundry"] .gb-ov.mk-r .pf-logo{font-size:clamp(.68rem,12.75cqw,2.76rem);border-width:clamp(2px,1.02cqw,3.4px)}
-}
+/* Overview logos (Kelly, 1 Dec, q135): all four at the TitréLab phone size, 48 px, floated in the Overview text on the right at every width, the text wrapping around it */
+.study .lede .ov-ico{float:right;width:48px;height:48px;object-fit:contain;margin:.25em 0 .5em clamp(12px,2vw,18px)}
+.study .gb-ov.mk-r:not(:has(.gb-marks)){grid-template-columns:minmax(0,1fr)}
+#opened[data-p="phytofoundry"] .lede .pf-logo{box-sizing:border-box;font-size:9px;line-height:1.05;border-width:1.5px;padding:0 1px;overflow:hidden}
 #opened[data-p="phytofoundry"] .shots{grid-template-columns:minmax(0,1fr)}
 @media (min-width:560px){#opened[data-p="phytofoundry"] .shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* six plates, three to a row on computers (Kelly, 30 Nov: "add Clary Sage to make 6 so there is 3 on each line") */
@@ -759,7 +754,7 @@ svg.tight .om-node .om-meta{font-size:12px}
 <!-- GigBag (19 Nov, Kelly's approved plan): nothing about the unreleased fourth product, no figures, no screens. Wording kept to what the
      GigBag disclosure boundaries allow; the licensing call is worded generally on purpose. -->
 <template id="pg-gigbag"><div class="grid">
-  <div class="wide gb-ov mk-r"><div><h3 class="sh">Overview</h3><p class="lede">GigBag is a New York music platform I co-founded and built as CTO and sole developer. I took it from zero to closed beta on my own: four products in one platform for artists, fans and the businesses around them.</p></div><div class="gb-marks"><img class="gb-logo" src="/assets/gigbag-mark.png" width="180" height="180" alt="GigBag logo" decoding="async"></div></div>
+  <div class="wide gb-ov mk-r"><div><h3 class="sh">Overview</h3><p class="lede"><img class="ov-ico" src="/assets/gigbag-mark.png" width="48" height="48" alt="GigBag logo" decoding="async">GigBag is a New York music platform I co-founded and built as CTO and sole developer. I took it from zero to closed beta on my own: four products in one platform for artists, fans and the businesses around them.</p></div></div>
   <div class="wide"><h3 class="sh">Tracklist</h3><ol class="tracks">
     <li><span class="no">Track 01</span><h4>Profiles &amp; Discovery</h4><p>Profiles that connect artists with each other, their fans and the businesses that hire them.</p></li>
     <li><span class="no">Track 02</span><h4>Gear marketplace</h4><p>A marketplace made for buying and selling music gear.</p></li>
@@ -792,7 +787,7 @@ svg.tight .om-node .om-meta{font-size:12px}
 <!-- TitreLab (20 Nov, Kelly's approved plan and her answers): copy from her Portfolio drafts, checked against the titre code (THC and CBD only;
      705 tests in 75 files, run 19 Nov). Spelled TitréLab on the page. Her square T icon and her TITRE LAB wordmark (her files, 27 Nov) sit to the right of Overview, as she asked (27 Nov). -->
 <template id="pg-titrelab"><div class="grid">
-  <div class="wide gb-ov mk-r"><div><h3 class="sh">Overview</h3><p class="lede">TitréLab is an app I designed and built on my own for small-batch cannabis makers. It works out the potency of a batch, doses a topical or a recipe from it, and keeps a log of every tested batch with its lab report. It began as my own tool and is now built for other makers to use.</p></div><div class="gb-marks"><img class="gb-logo tl-logo" src="/assets/titrelab/titrelab-icon.svg" width="210" height="206" alt="TitréLab logo" decoding="async"><img class="gb-word" src="/assets/titrelab/titrelab-logo.svg" width="613" height="91" alt="" decoding="async"></div></div>
+  <div class="wide gb-ov mk-r"><div><h3 class="sh">Overview</h3><p class="lede"><img class="ov-ico" src="/assets/titrelab/titrelab-icon.svg" width="48" height="48" alt="TitréLab logo" decoding="async">TitréLab is an app I designed and built on my own for small-batch cannabis makers. It works out the potency of a batch, doses a topical or a recipe from it, and keeps a log of every tested batch with its lab report. It began as my own tool and is now built for other makers to use.</p></div><div class="gb-marks"><img class="gb-word" src="/assets/titrelab/titrelab-logo.svg" width="613" height="91" alt="" decoding="async"></div></div>
   <div class="wide"><h3 class="sh">What it does</h3><ol class="tracks">
     <li><span class="no">No. 01</span><h4>Potency</h4><p>THC and CBD potency for every batch, tied to its lot and lab report.</p></li>
     <li><span class="no">No. 02</span><h4>Dosing</h4><p>Dose a topical, a recipe, or a blend of two batches to a target ratio.</p></li>
@@ -827,7 +822,7 @@ svg.tight .om-node .om-meta{font-size:12px}
      switcher, no demo box, no Claude Code line, subtitle unchanged, screens as placeholders). Every fact is from the titre repo: the Formulator
      tab, src/regions.js, src/format/labelFormat.js, src/math/{scaleFormula,formulaMass,pricing}.js, migration 0022. -->
 <template id="pg-formulation-suite"><div class="grid">
-  <div class="wide gb-ov mk-r"><div><h3 class="sh">Overview</h3><p class="lede">Formulation Suite is the formulation side of TitréLab, which I designed and built on my own. A maker builds a topical or a recipe ingredient by ingredient, scales it, prices it, and gets an ingredient list formatted for the market it's sold in.</p></div><div class="gb-marks"><img class="gb-logo fs-logo" src="/assets/formulation-suite/formulation-suite-icon.svg" width="64" height="64" alt="Formulation Suite logo" decoding="async"></div></div>
+  <div class="wide gb-ov mk-r"><div><h3 class="sh">Overview</h3><p class="lede"><img class="ov-ico" src="/assets/formulation-suite/formulation-suite-icon.svg" width="48" height="48" alt="Formulation Suite logo" decoding="async">Formulation Suite is the formulation side of TitréLab, which I designed and built on my own. A maker builds a topical or a recipe ingredient by ingredient, scales it, prices it, and gets an ingredient list formatted for the market it's sold in.</p></div></div>
   <div class="wide"><h3 class="sh">Method</h3><ol class="tracks">
     <li><span class="no">Step 01</span><h4>Build</h4><p>Work in ml, g or %, with a cost, an INCI name and an allergen flag on each ingredient. A plain formula keeps cannabis off entirely.</p></li>
     <li><span class="no">Step 02</span><h4>Scale</h4><p>Resize a batch in one step. Percentages hold, whole items like eggs round to whole numbers, and the cost follows what's really in the batch.</p></li>
@@ -858,7 +853,7 @@ svg.tight .om-node .om-meta{font-size:12px}
 </div></template>
 <!-- PhytoFoundry page (20 Nov), Kelly's picks (20 Nov): "I designed and built", "AI-generated art", the name set as text for the logo, and the button opens the live site. The plate screens are the opening view of each live plate, captured at 1440 by 900. Facts from the PhytoFoundry repo and its live site. -->
 <template id="pg-phytofoundry"><div class="grid">
-  <div class="wide gb-ov mk-r"><div><h3 class="sh">Overview</h3><p class="lede">PhytoFoundry is an interactive botanical reference I designed and built: one plant to a plate, each one part scientific infographic and part field journal, with its sources cited. Ten of its 23 plates are live.</p></div><div class="gb-marks"><div class="gb-logo pf-logo" aria-hidden="true"><span>Phyto</span><span>Foundry</span></div></div></div>
+  <div class="wide gb-ov mk-r"><div><h3 class="sh">Overview</h3><p class="lede"><span class="ov-ico pf-logo" aria-hidden="true"><span>Phyto</span><span>Foundry</span></span>PhytoFoundry is an interactive botanical reference I designed and built: one plant to a plate, each one part scientific infographic and part field journal, with its sources cited. Ten of its 23 plates are live.</p></div></div>
   <div class="wide"><h3 class="sh">On the plates</h3><ol class="tracks">
     <li><span class="no">Plate I</span><h4>Shea Butter Tree</h4><p>Scroll one two-hundred-year-old tree from crown to root, by day or by night.</p></li>
     <li><span class="no">Plate IV</span><h4>Vitamin E</h4><p>An endless zoom that travels through all eight forms of the vitamin.</p></li>
