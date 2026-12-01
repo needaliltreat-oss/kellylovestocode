@@ -321,9 +321,9 @@ body.locked{overflow:hidden}
 #opened[data-p="phytofoundry"] .pf-logo{display:flex;flex-direction:column;justify-content:center;align-items:center;border:2px solid var(--p-base);color:var(--p-sh);font:800 clamp(.68rem,1.15vw,1rem)/1.05 var(--head);letter-spacing:-.01em;text-align:center}
 /* GigBag and PhytoFoundry Overview (Kelly, 29 Nov, q72 "make the logos bigger", then q75 "about 15% smaller"): from 641px up the logo sits in the space beside the paragraph at 85% of that space, flush with the right edge */
 @media (min-width:641px){
- #opened:is([data-p="gigbag"],[data-p="phytofoundry"]) .gb-ov.mk-r{grid-template-columns:auto minmax(clamp(64px,9vw,104px),1fr)}
- #opened:is([data-p="gigbag"],[data-p="phytofoundry"]) .gb-ov.mk-r .gb-marks{container-type:inline-size;align-self:start;align-items:flex-end}
- #opened:is([data-p="gigbag"],[data-p="phytofoundry"]) .gb-ov.mk-r .gb-logo{width:85%}
+ #opened:is([data-p="gigbag"],[data-p="phytofoundry"],[data-p="formulation-suite"]) .gb-ov.mk-r{grid-template-columns:auto minmax(clamp(64px,9vw,104px),1fr)}
+ #opened:is([data-p="gigbag"],[data-p="phytofoundry"],[data-p="formulation-suite"]) .gb-ov.mk-r .gb-marks{container-type:inline-size;align-self:start;align-items:flex-end}
+ #opened:is([data-p="gigbag"],[data-p="phytofoundry"],[data-p="formulation-suite"]) .gb-ov.mk-r .gb-logo{width:85%}
  #opened[data-p="phytofoundry"] .gb-ov.mk-r .pf-logo{font-size:clamp(.68rem,12.75cqw,2.76rem);border-width:clamp(2px,1.02cqw,3.4px)}
 }
 #opened[data-p="phytofoundry"] .shots{grid-template-columns:minmax(0,1fr)}
@@ -826,7 +826,7 @@ svg.tight .om-node .om-meta{font-size:12px}
      switcher, no demo box, no Claude Code line, subtitle unchanged, screens as placeholders). Every fact is from the titre repo: the Formulator
      tab, src/regions.js, src/format/labelFormat.js, src/math/{scaleFormula,formulaMass,pricing}.js, migration 0022. -->
 <template id="pg-formulation-suite"><div class="grid">
-  <div class="wide full"><h3 class="sh">Overview</h3><p class="lede">Formulation Suite is the formulation side of TitréLab, which I designed and built on my own. A maker builds a topical or a recipe ingredient by ingredient, scales it, prices it, and gets an ingredient list formatted for the market it's sold in.</p></div>
+  <div class="wide gb-ov mk-r"><div><h3 class="sh">Overview</h3><p class="lede">Formulation Suite is the formulation side of TitréLab, which I designed and built on my own. A maker builds a topical or a recipe ingredient by ingredient, scales it, prices it, and gets an ingredient list formatted for the market it's sold in.</p></div><div class="gb-marks"><img class="gb-logo fs-logo" src="/assets/formulation-suite/formulation-suite-icon.svg" width="64" height="64" alt="Formulation Suite logo" decoding="async"></div></div>
   <div class="wide"><h3 class="sh">Method</h3><ol class="tracks">
     <li><span class="no">Step 01</span><h4>Build</h4><p>Work in ml, g or %, with a cost, an INCI name and an allergen flag on each ingredient. A plain formula keeps cannabis off entirely.</p></li>
     <li><span class="no">Step 02</span><h4>Scale</h4><p>Resize a batch in one step. Percentages hold, whole items like eggs round to whole numbers, and the cost follows what's really in the batch.</p></li>
